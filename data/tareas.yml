@@ -1,0 +1,290 @@
+# Avance del desarrollo de ProyectorIglesia.
+# hecha    = terminada
+# en-curso = programada, falta confirmar que funciona en la app
+# pendiente = sin empezar
+
+proyectos:
+  base: Base de la aplicación
+  servicios: Servicios
+  medios: Medios
+  fondos: Fondos
+  contenido: Operación en vivo
+  pantallas: Centro de control de pantallas
+  nube: Cuentas y CDN
+
+tareas:
+  - id: base-1
+    titulo: Acceso con usuario y contraseña local
+    proyecto: base
+    estado: hecha
+  - id: base-2
+    titulo: Panel con Menú, Contenido y Monitor
+    proyecto: base
+    estado: hecha
+    depende: [base-1]
+  - id: base-3
+    titulo: Indicador de segunda pantalla y ventana EnVivo
+    proyecto: base
+    estado: hecha
+    depende: [base-2]
+  - id: base-4
+    titulo: Configuración con datos de la iglesia y nombre en la barra superior
+    proyecto: base
+    estado: hecha
+    depende: [base-2]
+  - id: base-5
+    titulo: Tema gris oscuro
+    proyecto: base
+    estado: hecha
+    depende: [base-2]
+  - id: base-6
+    titulo: Medir el consumo de memoria y procesador y confirmar la tecnología
+    proyecto: base
+    estado: pendiente
+    depende: [base-3]
+  - id: base-7
+    titulo: Instalador para Windows, solo con los 20 fondos incluidos
+    proyecto: base
+    estado: pendiente
+    depende: [base-6]
+  - id: base-9
+    titulo: Logo propio como icono de la aplicación, en lugar del de Electron
+    proyecto: base
+    estado: pendiente
+    depende: [base-2]
+  - id: base-8
+    titulo: Velocidad de la transición en Configuración (baja, media, alta)
+    proyecto: base
+    estado: en-curso
+    depende: [base-4, contenido-6]
+
+  - id: servicios-1
+    titulo: Crear, listar y seleccionar servicios
+    proyecto: servicios
+    estado: hecha
+    depende: [base-2]
+  - id: servicios-2
+    titulo: Editar y eliminar servicios, con editor por pestañas
+    proyecto: servicios
+    estado: hecha
+    depende: [servicios-1]
+  - id: servicios-3
+    titulo: Pestaña Fondos del servicio
+    proyecto: servicios
+    estado: hecha
+    depende: [servicios-2, medios-1]
+  - id: servicios-4
+    titulo: Pestaña Versículos del servicio, con tarjetas por versículo
+    proyecto: servicios
+    estado: hecha
+    depende: [servicios-2, medios-3]
+  - id: servicios-5
+    titulo: Pestaña Canciones del servicio
+    proyecto: servicios
+    estado: hecha
+    depende: [servicios-2, medios-2]
+  - id: servicios-7
+    titulo: Seleccionar solo marca el servicio; su nombre se proyecta al pulsar ENVIVO en el Menú
+    proyecto: servicios
+    estado: en-curso
+    depende: [servicios-3, base-3]
+  - id: servicios-8
+    titulo: Cambiar el nombre de un servicio
+    proyecto: servicios
+    estado: en-curso
+    depende: [servicios-2]
+  - id: servicios-9
+    titulo: Elegir un fondo distinto para cada pasaje agregado
+    proyecto: servicios
+    estado: en-curso
+    depende: [servicios-4, contenido-4]
+  - id: servicios-10
+    titulo: Quitar del servicio un fondo o una canción con el chulo verde, sin eliminarlo de la app
+    proyecto: servicios
+    estado: en-curso
+    depende: [servicios-3, servicios-5]
+  - id: servicios-11
+    titulo: Quitar la selección del servicio pulsando «Seleccionado para en vivo», sin cambiar la pantalla
+    proyecto: servicios
+    estado: en-curso
+    depende: [servicios-7]
+  - id: servicios-6
+    titulo: Dividir un versículo en partes a, b y c
+    proyecto: servicios
+    estado: pendiente
+    depende: [servicios-4]
+
+  - id: medios-1
+    titulo: Pestaña Fondos para ver todos y agregar nuevos
+    proyecto: medios
+    estado: hecha
+    depende: [fondos-2]
+  - id: medios-2
+    titulo: Pestaña Canciones para ver, agregar, editar y eliminar letras
+    proyecto: medios
+    estado: hecha
+  - id: medios-3
+    titulo: Pestaña Biblias con nombre, versión, idioma y botón para agregar
+    proyecto: medios
+    estado: hecha
+  - id: medios-6
+    titulo: Agregar imágenes y videos propios, con varias resoluciones por nombre
+    proyecto: medios
+    estado: en-curso
+    depende: [medios-1, contenido-3]
+  - id: medios-7
+    titulo: Agregar Biblias en USX y USFM, también dentro del ZIP descargado
+    proyecto: medios
+    estado: en-curso
+    depende: [medios-3]
+  - id: medios-4
+    titulo: Eliminar fondos y Biblias agregados
+    proyecto: medios
+    estado: en-curso
+    depende: [medios-6]
+  - id: medios-5
+    titulo: Confirmar los derechos del texto de Sagradas Escrituras
+    proyecto: medios
+    estado: pendiente
+
+  - id: contenido-9
+    titulo: Sección ENVIVO separada de la edición, con fondo solo en pantalla e ida y vuelta a edición
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-2, servicios-2]
+  - id: contenido-10
+    titulo: Desplegable bajo el Monitor para poner cualquier fondo de la app
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-9]
+  - id: contenido-11
+    titulo: Texto en pantalla como desplegable bajo el Monitor, en lugar de Texto de prueba en el Menú
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-10]
+  - id: contenido-12
+    titulo: Anuncios comunes a todos los servicios, con día, fecha y hora informativos, activar o desactivar y pestaña en ENVIVO
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-9]
+  - id: contenido-14
+    titulo: Mostrar a pantalla completa un video o imagen del equipo desde el Monitor, sin agregarlo a los fondos, con pausa, reinicio y volumen
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-9]
+  - id: contenido-13
+    titulo: Sección Estilos con los estilos generales de todo el texto proyectado, por pestañas
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-2]
+  - id: contenido-15
+    titulo: Cambios de estilo particulares en canciones y versículos
+    proyecto: contenido
+    estado: pendiente
+    depende: [contenido-13]
+  - id: contenido-2
+    titulo: Proyectar un versículo al hacer clic en su tarjeta
+    proyecto: contenido
+    estado: en-curso
+    depende: [servicios-4, servicios-7]
+  - id: contenido-1
+    titulo: Ver las canciones en tarjetas y proyectarlas por diapositivas
+    proyecto: contenido
+    estado: en-curso
+    depende: [servicios-5, contenido-2]
+  - id: contenido-4
+    titulo: Elegir el fondo de los versículos y de cada canción
+    proyecto: contenido
+    estado: en-curso
+    depende: [servicios-3, contenido-1]
+  - id: contenido-5
+    titulo: Controles en vivo (teclado, quitar texto, pantalla negra y logo)
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-2]
+  - id: contenido-6
+    titulo: Transiciones de entrada y salida en vivo, con zoom lento para el logo
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-2]
+  - id: contenido-8
+    titulo: El botón Logo reproduce el video del logo en bucle
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-5]
+  - id: contenido-9
+    titulo: Subir un video como logo y elegir si es un bucle o se reproduce una vez
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-8]
+  - id: contenido-7
+    titulo: Elegir las líneas por tarjeta de cada canción del servicio
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-1]
+  - id: contenido-3
+    titulo: Fondos animados en bucle, optimizados por resolución
+    proyecto: contenido
+    estado: en-curso
+    depende: [contenido-6]
+
+  - id: fondos-1
+    titulo: Organizar y catalogar los 150 fondos originales
+    proyecto: fondos
+    estado: hecha
+  - id: fondos-2
+    titulo: Generar versiones optimizadas y miniaturas
+    proyecto: fondos
+    estado: hecha
+    depende: [fondos-1]
+  - id: fondos-3
+    titulo: Biblioteca con descargas desde un servidor de prueba
+    proyecto: fondos
+    estado: pendiente
+    depende: [fondos-2]
+  - id: fondos-4
+    titulo: Usar un fondo descargado en EnVivo
+    proyecto: fondos
+    estado: pendiente
+    depende: [fondos-3, base-3]
+
+  - id: pantallas-1
+    titulo: Usar varias pantallas a la vez y elegir qué muestra cada una
+    proyecto: pantallas
+    estado: pendiente
+    depende: [base-3]
+  - id: pantallas-2
+    titulo: Mostrar ENVIVO en dos o más pantallas
+    proyecto: pantallas
+    estado: pendiente
+    depende: [pantallas-1]
+  - id: pantallas-3
+    titulo: Pantalla con información para la alabanza (por detallar)
+    proyecto: pantallas
+    estado: pendiente
+    depende: [pantallas-1]
+  - id: pantallas-4
+    titulo: Pantalla con información del servicio para el host (por detallar)
+    proyecto: pantallas
+    estado: pendiente
+    depende: [pantallas-1]
+
+  - id: nube-1
+    titulo: Confirmar permisos para distribuir fondos, videos, letras y Biblias
+    proyecto: nube
+    estado: pendiente
+  - id: nube-2
+    titulo: Cuentas en internet y solicitud de acceso
+    proyecto: nube
+    estado: pendiente
+    depende: [fondos-3]
+  - id: nube-3
+    titulo: Página del administrador para aprobar, rechazar o suspender cuentas
+    proyecto: nube
+    estado: pendiente
+    depende: [nube-2]
+  - id: nube-4
+    titulo: Publicar contenido autorizado en el CDN y probar en otro PC
+    proyecto: nube
+    estado: pendiente
+    depende: [nube-1, nube-3]

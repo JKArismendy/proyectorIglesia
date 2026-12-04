@@ -1,0 +1,48 @@
+# Dependencias
+node_modules/
+
+# Compilados e instaladores
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Claves y ajustes locales
+.env
+.env.*
+.claude/
+.codebase-memory/
+
+# Sistema y editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Medios: ninguna imagen, video ni audio se sube. Se respaldan fuera del repositorio.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.ico
+*.svg
+*.mp4
+*.webm
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.ogg
+
+# Contenido propio de cada iglesia: fondos, videos, logo, Biblias y sus catálogos.
+resources/

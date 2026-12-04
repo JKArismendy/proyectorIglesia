@@ -1,0 +1,42 @@
+{
+  "name": "proyector-iglesia",
+  "productName": "ProyectorIglesia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicación de proyección en vivo para iglesias",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "fondos": "node herramientas/generar-fondos.mjs",
+    "videos": "node herramientas/generar-videos.mjs",
+    "logo": "node herramientas/generar-logo.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.0",
+    "@fontsource/dancing-script": "^5.3.0",
+    "@fontsource/lato": "^5.3.0",
+    "@fontsource/lora": "^5.3.0",
+    "@fontsource/merriweather": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/open-sans": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-vite": "^6.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "5.9",
+    "vite": "^8.4.0"
+  }
+}

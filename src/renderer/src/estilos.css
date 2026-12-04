@@ -1,0 +1,1450 @@
+:root {
+  --fondo: #1c1c1c;
+  --campo: #141414;
+  --superficie: #262626;
+  --borde: #3a3a3a;
+  --texto: #ececec;
+  --tenue: #ababab;
+  --acento: #4f7cff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 14px;
+}
+
+button {
+  background: var(--acento);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button.secundario {
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+input,
+textarea {
+  width: 100%;
+  background: var(--campo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.error {
+  color: #ff8080;
+}
+
+/* Acceso */
+.acceso {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.acceso form {
+  width: 340px;
+  display: grid;
+  gap: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.acceso h1 {
+  font-size: 22px;
+}
+
+.acceso label {
+  display: grid;
+  gap: 6px;
+  color: var(--tenue);
+}
+
+/* Panel: lista a la izquierda, contenido al centro y vista en vivo a la derecha */
+.panel {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 250px 1fr 340px;
+}
+
+.panel h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tenue);
+  margin-bottom: 12px;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-right: 1px solid var(--borde);
+  min-height: 0;
+}
+
+.espacio {
+  flex: 1;
+}
+
+.centro,
+.vista {
+  padding: 20px;
+  overflow: auto;
+}
+
+.vista {
+  border-left: 1px solid var(--borde);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.miniatura {
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  background: #000;
+  border: 1px solid var(--borde);
+  overflow: hidden;
+}
+
+.opcion-menu {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: var(--texto);
+  text-align: left;
+}
+
+.opcion-menu:hover {
+  border-color: var(--borde);
+}
+
+.opcion-menu.activa {
+  background: var(--superficie);
+  border-color: var(--borde);
+}
+
+/* Opción ENVIVO del menú: punto de grabación y nombre del servicio */
+.opcion-envivo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: 2px;
+  border-color: var(--borde);
+}
+
+.opcion-envivo strong {
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+
+.opcion-envivo small {
+  grid-column: 2;
+  color: var(--tenue);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.punto-grabando {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff2d2d;
+  box-shadow: 0 0 8px #ff2d2d;
+  animation: grabando 1.2s ease-in-out infinite;
+}
+
+@keyframes grabando {
+  50% {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+}
+
+.titulo-envivo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.botones-encabezado {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.miniatura-fondo.en-vivo {
+  border-color: #30c46c;
+  box-shadow: 0 0 0 2px #30c46c;
+}
+
+.galeria li:has(.en-vivo) {
+  content-visibility: visible;
+}
+
+.selector-pasaje[hidden] {
+  display: none;
+}
+
+/* Servicios */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.encabezado h2 {
+  font-size: 20px;
+}
+
+.nuevo-servicio {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vacio {
+  color: var(--tenue);
+}
+
+.lista-servicios {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.lista-servicios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.lista-servicios li.activo {
+  border-color: var(--acento);
+}
+
+.lista-servicios li {
+  flex-wrap: wrap;
+}
+
+.lista-servicios .botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+button.peligro {
+  background: #c93c41;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.confirmar-eliminar {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.confirmar-eliminar label {
+  display: grid;
+  gap: 6px;
+}
+
+.confirmar-eliminar b {
+  color: var(--texto);
+  white-space: pre-wrap;
+  user-select: none;
+}
+
+/* Pestañas del editor de servicio */
+.pestanas {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 16px;
+}
+
+.pestanas button {
+  background: transparent;
+  color: var(--tenue);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.pestanas button.activa {
+  color: var(--texto);
+  border-bottom-color: var(--acento);
+}
+
+.lista-servicios li > div:first-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lista-servicios span {
+  color: var(--tenue);
+  font-size: 12px;
+}
+
+.lista-servicios em {
+  color: var(--acento);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Se ve como texto, aunque al pulsarlo quita la selección. */
+button.quitar-seleccion {
+  background: transparent;
+  padding: 9px 0;
+}
+
+/* Medios y galería de fondos */
+select {
+  background: var(--campo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+
+.acciones-superiores,
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filtros input[type='search'] {
+  flex: 1;
+  min-width: 200px;
+  width: auto;
+}
+
+.filtros label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filtros input[type='checkbox'] {
+  width: auto;
+}
+
+.filtros span,
+.ayuda {
+  color: var(--tenue);
+}
+
+.ayuda {
+  margin-bottom: 12px;
+}
+
+.galeria {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.galeria li {
+  display: grid;
+  gap: 4px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 110px;
+}
+
+.galeria span {
+  color: var(--tenue);
+  font-size: 12px;
+}
+
+.miniatura-fondo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: var(--campo);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.miniatura-fondo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.miniatura-fondo.marcado {
+  border-color: var(--acento);
+}
+
+.miniatura-fondo b {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: #1f9d55;
+  color: #fff;
+  border-radius: 50%;
+}
+
+/* Chulo verde: indica que está seleccionado y al hacer clic lo quita */
+.chulo {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #1f9d55;
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.galeria button.chulo-miniatura {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  border: 1px solid #fff;
+  width: 24px;
+  height: 24px;
+}
+
+.galeria .chulo-miniatura:hover {
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.35);
+}
+
+.pasajes button.quitar-cancion {
+  display: grid;
+  place-items: center;
+}
+
+/* El chulo para quitar solo se ve al pasar el cursor, o al llegar con el teclado */
+.galeria .chulo-miniatura,
+.pasajes .quitar-cancion .chulo {
+  opacity: 0;
+}
+
+.galeria li:hover .chulo-miniatura,
+.galeria .chulo-miniatura:focus-visible,
+.pasajes li:hover .quitar-cancion .chulo,
+.pasajes .quitar-cancion:focus-visible .chulo {
+  opacity: 1;
+}
+
+.filtros[hidden] {
+  display: none;
+}
+
+/* Ventana para seleccionar fondos */
+.selector {
+  margin: auto;
+  width: min(960px, 92vw);
+  height: 85vh;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.selector[open] {
+  display: flex;
+}
+
+.selector::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.selector h2 {
+  font-size: 20px;
+}
+
+.selector-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.selector-pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Versículos del servicio */
+.selector-pasaje {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.selector-pasaje label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--tenue);
+}
+
+.selector-pasaje select {
+  width: 100%;
+}
+
+select:disabled {
+  opacity: 0.5;
+}
+
+.acciones-superiores span {
+  color: var(--tenue);
+}
+
+.pasajes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pasajes li {
+  display: flex;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pasajes li.activo {
+  border-color: var(--acento);
+}
+
+.pasajes button {
+  background: var(--superficie);
+  border: 0;
+  border-radius: 0;
+  padding: 6px 10px;
+}
+
+.pasajes small {
+  margin-left: 8px;
+  color: var(--tenue);
+}
+
+.tarjetas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.tarjetas li {
+  display: grid;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+.pasajes img {
+  width: 28px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.tarjetas .tarjeta {
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  padding: 0;
+  background: #000;
+  border: 2px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tarjetas button.tarjeta.en-vivo {
+  border-color: #30c46c;
+  box-shadow: 0 0 0 2px #30c46c;
+}
+
+.tarjeta-pantalla {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tarjeta-pantalla > * {
+  grid-area: 1 / 1;
+}
+
+.tarjeta-pantalla img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  contain: size;
+}
+
+.tarjeta-pantalla > span {
+  place-self: center;
+  position: relative;
+  padding: 12px;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-pie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--superficie);
+  font-size: 12px;
+}
+
+.tarjeta-pie em {
+  color: #30c46c;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.tarjeta-pie span {
+  margin-left: auto;
+  color: var(--tenue);
+}
+
+.lineas-por-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--tenue);
+}
+
+/* Elegir el fondo de los versículos o de una canción */
+.elegir-fondo {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.elegir-fondo > span {
+  color: var(--tenue);
+}
+
+.elegir-fondo > div {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.elegir-fondo button {
+  flex: none;
+  width: 80px;
+  height: 46px;
+  padding: 0;
+  background: var(--campo);
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.elegir-fondo button.sin-asignar {
+  border-color: var(--borde);
+  font-size: 12px;
+}
+
+.elegir-fondo button.marcado {
+  border-color: var(--acento);
+}
+
+.elegir-fondo button {
+  position: relative;
+}
+
+.elegir-fondo b {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 10px;
+  text-shadow: 0 0 3px #000;
+}
+
+.elegir-fondo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Controles rápidos bajo el Monitor */
+.controles {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.navegacion {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.navegacion span {
+  color: var(--tenue);
+}
+
+.interruptor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borde);
+}
+
+.interruptor.activo {
+  background: #c93c41;
+  border-color: #c93c41;
+  color: #fff;
+}
+
+.interruptor kbd {
+  font: 12px 'Segoe UI', sans-serif;
+  opacity: 0.7;
+}
+
+/* Desplegables bajo el Monitor */
+.desplegable-monitor,
+.desplegable-monitor form {
+  display: grid;
+  gap: 8px;
+}
+
+.desplegable-monitor {
+  margin-top: 8px;
+}
+
+.controles-video {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.volumen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tenue);
+}
+
+.volumen input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  accent-color: var(--acento);
+}
+
+.volumen span {
+  min-width: 44px;
+  text-align: right;
+}
+
+.nombre-medio {
+  color: var(--tenue);
+  overflow-wrap: anywhere;
+}
+
+/* La lista de fondos tiene desplazamiento propio */
+
+.fondos-monitor-lista {
+  max-height: 45vh;
+  overflow: auto;
+  padding: 2px;
+}
+
+.fondos-monitor .galeria {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+/* Texto en pantalla: el espacio disponible arriba y la cita abajo */
+.cuadro-texto {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: 2.5cqw 5cqw;
+}
+
+.area-texto {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: safe center;
+}
+
+.caja-texto {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.varias-lineas {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* En los anuncios, el título y la línea de día, fecha y hora no se parten */
+.una-linea {
+  white-space: nowrap;
+}
+
+.anuncios-en-pantalla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+}
+
+.cita {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Sección Estilos: ajustes arriba y vista previa abajo */
+.vista-previa-estilo {
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+
+.campos-estilo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.campos-estilo label {
+  display: grid;
+  gap: 5px;
+  color: var(--tenue);
+}
+
+.campos-estilo input[type='number'] {
+  width: 90px;
+  padding: 8px;
+}
+
+.campos-estilo input[type='color'] {
+  width: 60px;
+  height: 38px;
+  padding: 3px;
+}
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grupo-botones button {
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.grupo-botones button[aria-pressed='true'] {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+
+/* Anuncios */
+.lista li.inactivo > div:first-child {
+  opacity: 0.55;
+}
+
+.lista button.estado-anuncio {
+  min-width: 82px;
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--tenue);
+}
+
+.lista button.estado-anuncio.activo {
+  background: #1f9d55;
+  border-color: #1f9d55;
+  color: #fff;
+}
+
+.subtitulo {
+  color: var(--tenue);
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+
+.tarjetas + .subtitulo {
+  margin-top: 18px;
+}
+
+.configuracion label select {
+  width: 100%;
+}
+
+.configuracion .filtros label select {
+  width: auto;
+}
+
+.selector-hora {
+  display: grid;
+  gap: 6px;
+}
+
+.selector-hora > span {
+  color: var(--tenue);
+}
+
+.selector-hora > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fondo-anuncio {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fondo-anuncio > span,
+.fondo-anuncio em {
+  color: var(--tenue);
+}
+
+.fondo-anuncio > div:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fondo-anuncio > div:first-of-type img {
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.fondo-anuncio-lista {
+  max-height: 40vh;
+  overflow: auto;
+}
+
+/* Nombre del servicio en el editor */
+.titulo-servicio {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.titulo-servicio h2 {
+  overflow-wrap: anywhere;
+}
+
+.vista-logo {
+  max-width: 100%;
+  max-height: 90px;
+  justify-self: start;
+}
+
+/* X para eliminar: solo se ve al pasar el cursor sobre la miniatura */
+.galeria li {
+  position: relative;
+}
+
+.galeria button.eliminar-fondo {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  background: rgb(0 0 0 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.galeria li:hover button.eliminar-fondo,
+.galeria button.eliminar-fondo:focus-visible {
+  opacity: 1;
+}
+
+.galeria button.eliminar-fondo:hover {
+  background: #c93c41;
+  border-color: #c93c41;
+}
+
+/* Listas de canciones y Biblias */
+.ventana {
+  width: min(560px, 92vw);
+}
+
+.opciones-canciones {
+  list-style: none;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.configuracion .opciones-canciones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  color: var(--texto);
+  border-bottom: 1px solid var(--borde);
+  cursor: pointer;
+}
+
+.opciones-canciones input {
+  width: auto;
+  flex: none;
+}
+
+.lista .botones-lista {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.lista li div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lista li span {
+  color: var(--tenue);
+  font-size: 12px;
+}
+
+/* Configuración */
+.configuracion {
+  margin: auto;
+  width: 420px;
+  max-height: 90vh;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.configuracion::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.configuracion form {
+  display: grid;
+  gap: 12px;
+}
+
+.configuracion h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tenue);
+}
+
+.configuracion label {
+  display: grid;
+  gap: 6px;
+  color: var(--tenue);
+}
+
+/* Ventana de Configuración: datos a la izquierda y apariencia a la derecha */
+.configuracion.ajustes {
+  width: min(960px, 94vw);
+}
+
+.ajustes-columnas {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 28px;
+}
+
+.ajustes-columnas section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ajustes-columnas section + section {
+  border-left: 1px solid var(--borde);
+  padding-left: 28px;
+}
+
+.ajustes-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* El nombre de la iglesia ocupa toda la fila */
+.ajustes-campos label:first-child {
+  grid-column: 1 / -1;
+}
+
+.ajustes form > .acciones {
+  justify-content: flex-end;
+}
+
+.velocidades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* Indicador de segunda pantalla */
+.indicador {
+  position: relative;
+}
+
+.indicador-boton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--campo);
+  border-color: var(--borde);
+  color: var(--texto);
+  text-align: left;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #e5484d;
+}
+
+.punto.listo {
+  background: #f5a524;
+}
+
+.punto.vivo {
+  background: #30c46c;
+}
+
+.indicador-detalle {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  display: grid;
+  gap: 10px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  z-index: 1;
+}
+
+.indicador-detalle ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.indicador-detalle li {
+  display: grid;
+  gap: 6px;
+}
+
+.indicador-detalle span {
+  color: var(--tenue);
+}
+
+/* Salida: el texto escala con el ancho, igual en la miniatura y en el proyector */
+body.envivo {
+  background: #000;
+  cursor: none;
+}
+
+.salida {
+  height: 100%;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+
+/* La escena ocupa todo el contenedor: el fondo detrás y el texto encima */
+.miniatura,
+.salida {
+  position: relative;
+}
+
+.escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.escena > * {
+  grid-area: 1 / 1;
+}
+
+.escena img,
+.escena video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/*
+ * Transiciones de lo que se proyecta. Solo animan opacidad y tamaño con la
+ * tarjeta gráfica, así que exigen muy poco al equipo.
+ */
+.escena {
+  --fundido: 0.7s;
+  /* La salida es algo más corta que la entrada, para que no se encimen mucho. */
+  --salida: calc(var(--fundido) * 0.7);
+  /* El logo entra siempre muy despacio. */
+  --entrada-logo: 3s;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes desvanecer {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes entrar-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.escena .fondo {
+  opacity: 0;
+}
+
+.escena .fondo.cargado {
+  animation: aparecer var(--fundido) ease both;
+}
+
+.escena .capa-texto,
+.escena .tapa {
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  animation: aparecer var(--fundido) ease both;
+}
+
+.escena .capa-texto > *,
+.escena .tapa > * {
+  grid-area: 1 / 1;
+}
+
+.escena .capa-texto {
+  z-index: 0;
+}
+
+/* Mientras se va el texto anterior, el nuevo espera un momento. */
+.escena .capa-texto.tras-otra {
+  animation-delay: calc(var(--fundido) * 0.35);
+}
+
+.escena .tapa {
+  z-index: 2;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Video o imagen del equipo: entero, sin recortes, sobre negro */
+.escena .capa-medio {
+  z-index: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  background: #000;
+  animation: aparecer var(--fundido) ease both;
+}
+
+.escena .capa-medio > * {
+  grid-area: 1 / 1;
+  object-fit: contain;
+}
+
+.escena .capa-medio.saliendo {
+  animation: desvanecer var(--salida) ease both;
+}
+
+.escena .fondo.saliendo,
+.escena .capa-texto.saliendo,
+.escena .tapa.saliendo {
+  animation: desvanecer var(--salida) ease both;
+}
+
+/* El video del logo se ve entero, sin recortes, en cualquier pantalla. */
+.escena video.video-logo {
+  object-fit: contain;
+}
+
+.escena img.logo {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+.escena .logo {
+  opacity: 0;
+}
+
+.escena .logo.listo {
+  animation: entrar-logo var(--entrada-logo) cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Nombre de la iglesia cuando no hay video ni imagen de logo */
+.escena p {
+  place-self: center;
+  padding: 0 5cqw;
+  color: #fff;
+  font-size: 5cqw;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 0.3cqw 1cqw rgb(0 0 0 / 0.75);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
