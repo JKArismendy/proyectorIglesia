@@ -14,6 +14,7 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 - https://github.com/JKArismendy/proyectorIglesia, rama `main`. Último commit publicado: `0e5fb87` (README y ESTADO).
 - Último commit: `cf92843` (plataformas, scripts de build y script `preparar.sh` para Mac).
 - No se suben medios, Biblias ni `resources/`. `produccion/` y `out/` están fuera de git.
+- `CLAUDE.md` (raíz) tiene las reglas de trabajo para Claude en cualquier equipo, incluido el Mac. La memoria de este equipo no viaja con el repositorio.
 
 ## Plataformas
 - `src/`: núcleo compartido por Windows y Mac. Único código específico de plataforma: el texto de ayuda de `IndicadorPantalla.tsx` (detección por user agent).
