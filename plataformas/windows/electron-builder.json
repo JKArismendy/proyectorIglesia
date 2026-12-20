@@ -1,0 +1,21 @@
+{
+  "appId": "org.iglesia.proyectorIglesia",
+  "productName": "ProyectorIglesia",
+  "directories": {
+    "output": "dist/windows",
+    "buildResources": "plataformas/windows/recursos"
+  },
+  "files": [
+    "out/**/*",
+    "package.json",
+    "resources/**/*",
+    "!resources/fondos/fijos/**",
+    "!resources/fondos/motion/**"
+  ],
+  "win": {
+    "target": [{ "target": "portable", "arch": ["x64"] }]
+  },
+  "portable": {
+    "artifactName": "ProyectorIglesia-${version}-windows.exe"
+  }
+}

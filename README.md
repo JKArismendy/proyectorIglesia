@@ -1,6 +1,6 @@
 # ProyectorIglesia
 
-Aplicación de proyección en vivo para iglesias. Hoy se usa en Windows; la versión para macOS está planificada (ver «Versión para Mac»).
+Aplicación de proyección en vivo para iglesias. Hoy se usa en Windows; la versión para macOS está preparada, pero sin probar (ver «Versión para Mac»).
 
 ## Cómo ejecutarla
 
@@ -19,7 +19,7 @@ carpeta de datos de la app. Esa carpeta depende de cómo se ejecute:
 - Desarrollo (`npm run dev`) y versión instalada: `%APPDATA%\ProyectorIglesia`
   (en modo desarrollo puede aparecer como `%APPDATA%\proyector-iglesia`).
 - Versión portátil: `produccion\datos\`, junto a `ProyectorIglesia.exe`.
-- macOS (planificado): `~/Library/Application Support/`, en la carpeta de la app.
+- macOS: `~/Library/Application Support/ProyectorIglesia` (en desarrollo, `proyector-iglesia`).
 
 La contraseña no se almacena en texto plano: se guarda solo un hash `scrypt` con una sal.
 No se puede recuperar; si se olvida, borra `usuario.json` de la carpeta correspondiente y
@@ -214,43 +214,49 @@ El indicador de abajo a la izquierda muestra el estado:
 | Amarillo | Conectada, sin proyectar |
 | Verde | Proyectando |
 
-## Versión para Mac (planificada, no hecha)
+## Versión para Mac
 
-Estado: solo está decidida la idea. No hay código ni carpetas nuevas para macOS todavía.
+Estado: scripts y configuración preparados. Sin probar en un Mac todavía.
 
-**Idea**
+**Estructura**
 
-- El núcleo (`src/`, `herramientas/`, configuración común) se mantiene en un solo lugar para
-  Windows y macOS.
-- Lo específico de cada plataforma va separado, sin mezclarse:
-  ```
-  src/                      núcleo compartido
-  plataformas/
-    windows/                lanzador portable, configuración de empaquetado Windows, LEEME
-    mac/                    configuración de empaquetado macOS, entitlements, LEEME
-  produccion/
-    windows/                versión portable Windows (hoy está en produccion/)
-    mac/                    versión .app para Mac
-  ```
-- En `package.json` habría scripts separados (`build:win`, `build:mac`), cada uno con su
-  configuración de `electron-builder`.
-- El lanzador de Mac guardaría los datos en `~/Library/Application Support`, no dentro del `.app`.
-- El texto de la interfaz que depende del sistema (p. ej. «Win + P») se muestra según la plataforma.
+```
+src/                       núcleo compartido (Windows y Mac)
+plataformas/
+  windows/                 electron-builder.json, inicio.js (lanzador portable), LEEME.md
+  mac/                     electron-builder.json, LEEME.md
+produccion/                versión portable Windows (fuera de git; pendiente moverla a produccion/windows/)
+```
 
-**Pendiente de decidir**
+**Comandos**
 
-- Si `produccion\` se mueve a `produccion\windows\`. Antes hay que respaldar `datos\`.
-- Cómo generar el build de Mac: en un Mac propio con los comandos del proyecto, o con
-  GitHub Actions en un runner de macOS.
+- Windows: `npm run build:win` genera `dist/windows/ProyectorIglesia-<versión>-windows.exe` (portable).
+- macOS, en un Mac: `npm run build:mac` genera `dist/mac/ProyectorIglesia-<versión>-mac-<arch>.dmg`.
 
-**Qué llevar a un Mac para empezar**
+En Mac no existe la versión «portable» de Windows. Su equivalente es el `.dmg`, que se
+arrastra a Aplicaciones.
 
-Todo el proyecto excepto `node_modules\`, `out\` y `produccion\` (binarios de Windows).
-Sí llevar `src\`, `herramientas\`, `resources\` (no está en git), la configuración, `README.md`,
-`ESTADO.md` y `data\tareas.yml`. `.git\` es opcional. `datos\` solo si se quieren los datos de la iglesia.
+**Diferencias entre plataformas**
 
-En el Mac: `npm install`, `npx install-electron` y `npm run dev`.
+- Datos: `~/Library/Application Support/` (ruta por defecto de Electron). No hay lanzador propio.
+- Segunda pantalla: el texto de ayuda cambia según el sistema (`IndicadorPantalla.tsx`, detecta Mac por el user agent).
+- Firma: sin cuenta de Apple Developer, macOS avisa la primera vez; se abre con clic derecho → Abrir. Firma y notarización pendientes.
+- `sharp` es nativo: `npm install` debe hacerse en cada sistema, no copiar `node_modules`.
+- Un `.dmg` instalado no necesita Node.js. Node hace falta solo para desarrollar y generar el build.
 
-**Nota:** un `.app` empaquetado no necesita Node.js en el Mac. Node hace falta solo para
-desarrollar y generar el build. Como `sharp` trae binarios por sistema, `npm install` debe
-hacerse en el Mac, no copiar `node_modules` desde Windows.
+**Cómo empezar en el Mac**
+
+1. Clonar el repositorio y copiar `resources/` (no está en git). Copiar `datos/` solo si se quieren los datos de la iglesia.
+2. Desde la carpeta del proyecto, en Terminal:
+   - Para probar la app: `./plataformas/mac/preparar.sh`
+   - Para generar el `.dmg`: `./plataformas/mac/preparar.sh build`
+
+El script revisa que estén Node.js y `resources/`, instala las dependencias y ejecuta el paso pedido.
+Si no es ejecutable, usa `chmod +x plataformas/mac/preparar.sh` una vez.
+
+**Pendiente**
+
+- Decidir si `produccion\` se mueve a `produccion\windows\` (respaldar `datos\` antes).
+- Probar `build:win` y `build:mac`. Las exclusiones de `resources/` en `electron-builder.json` se dedujeron del README y hay que verificarlas.
+- Generar el build de Mac en un Mac propio o con GitHub Actions (requiere push).
+- Firma y notarización con cuenta de Apple Developer.
