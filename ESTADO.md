@@ -12,7 +12,7 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 
 ## Repositorio
 - https://github.com/JKArismendy/proyectorIglesia, rama `main`. Último commit publicado: `0e5fb87` (README y ESTADO).
-- Sin subir todavía: `package.json`, `package-lock.json`, `IndicadorPantalla.tsx` y `plataformas/` (ver «Cambios sin subir»).
+- Último commit: `cf92843` (plataformas, scripts de build y script `preparar.sh` para Mac).
 - No se suben medios, Biblias ni `resources/`. `produccion/` y `out/` están fuera de git.
 
 ## Plataformas
@@ -24,10 +24,6 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 
 **Verificado:** `npm run typecheck` y `npm run build` pasan en Windows.
 **No verificado:** `build:win`, `build:mac`, qué entra en el paquete (las exclusiones de `resources/` se dedujeron del README) y la app en macOS.
-
-## Cambios sin subir
-- `package.json`, `package-lock.json`, `src/renderer/src/IndicadorPantalla.tsx`, carpeta `plataformas/`.
-- Para subirlos: revisar, hacer commit y push (no se ha hecho).
 
 ## Versión portátil Windows (`produccion/`, 604 MB, fuera de git)
 - Se copia completa al portátil y se abre `ProyectorIglesia.exe`. No necesita Node.js.
