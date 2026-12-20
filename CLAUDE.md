@@ -37,7 +37,7 @@ Hoy se usa en Windows. La versión para macOS está preparada, pero sin probar.
 - `plataformas/mac/`: empaquetado `.dmg` (`electron-builder.json`) y `preparar.sh`. Solo cosas de macOS.
 - No mezclar: si algo específico de un sistema aparece en `src/`, sepáralo con una comprobación clara
   y documenta el cambio.
-- `produccion/` es la versión portable de Windows en uso y **no está en git**. No modificarla ni borrarla.
+- `produccion/windows/` es la versión portable de Windows en uso y **no está en git**. No modificarla ni borrarla.
   Su carpeta `datos/` tiene datos reales de la iglesia: nunca reemplazarla.
 
 ## Comandos
@@ -47,6 +47,5 @@ Hoy se usa en Windows. La versión para macOS está preparada, pero sin probar.
 - Requisito de `resources/`: no está en git. Si falta, pedirla al usuario; no inventarla.
 
 ## Pendiente
-- Mover `produccion/` a `produccion/windows/` (requiere respaldo de `datos/` y confirmación del usuario).
 - Probar `build:win` y `build:mac`. Las exclusiones de `resources/` en `electron-builder.json` no están verificadas.
 - Firma y notarización para macOS (requiere cuenta de Apple Developer).

@@ -26,19 +26,19 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 **Verificado:** `npm run typecheck` y `npm run build` pasan en Windows.
 **No verificado:** `build:win`, `build:mac`, qué entra en el paquete (las exclusiones de `resources/` se dedujeron del README) y la app en macOS.
 
-## Versión portátil Windows (`produccion/`, 604 MB, fuera de git)
+## Versión portátil Windows (`produccion/windows/`, unos 1,6 GB, fuera de git)
 - Se copia completa al portátil y se abre `ProyectorIglesia.exe`. No necesita Node.js.
-- `produccion/datos` guarda usuario, canciones, servicios, etc. **No reemplazarla** si ya se usó en la iglesia.
-- `produccion/resources/app/inicio.js` redirige los datos a `datos\` (`app.setPath('userData', ...)`). Copia de referencia en `plataformas/windows/inicio.js`.
-- Usuario olvidado: la contraseña no se puede recuperar (solo hay hash `scrypt`). Para crear uno nuevo, borrar `produccion/datos/usuario.json` (copiar `datos` antes). No borra el resto.
-- Actualizar: compilar fuera del proyecto y cambiar solo `produccion/resources/app/out` (`npx electron-vite build --outDir <temporal>`). El script que la armó fue temporal y no está guardado.
+- `produccion/windows/datos` guarda usuario, canciones, servicios, etc. **No reemplazarla** si ya se usó en la iglesia.
+- `produccion/windows/resources/app/inicio.js` redirige los datos a `datos\` (`app.setPath('userData', ...)`). Copia de referencia en `plataformas/windows/inicio.js`.
+- Usuario olvidado: la contraseña no se puede recuperar (solo hay hash `scrypt`). Para crear uno nuevo, borrar `produccion/windows/datos/usuario.json` (copiar `datos` antes). No borra el resto.
+- Actualizar: compilar fuera del proyecto y cambiar solo `produccion/windows/resources/app/out` (`npx electron-vite build --outDir <temporal>`). El script que la armó fue temporal y no está guardado.
 - Probado: abre, y en una copia cargan 23 fondos y 4 Biblias. Falta probar videos y proyector en el portátil.
 
 ## Versión para Mac (pendiente de probar)
 - Configuración y scripts preparados; no se ha generado ni probado ningún build de Mac.
 - Llevar al Mac: todo menos `node_modules\`, `out\`, `dist\` y `produccion\`. Incluir `resources\` (no está en git). `datos\` solo si se quieren los datos.
 - En el Mac: `npm install` (`sharp` es nativo), `npx install-electron`, `npm run dev`; para el paquete, `npm run build:mac`.
-- Pendiente de decidir: mover `produccion\` a `produccion\windows\` (respaldar `datos\` antes) y cómo generar el build de Mac (en el Mac propio o con GitHub Actions, que requiere push).
+- Pendiente de decidir: cómo generar el build de Mac (en el Mac propio o con GitHub Actions, que requiere push).
 - Pendiente: firma y notarización con cuenta de Apple Developer.
 
 ## Registro de cambios (2026-12-20)
@@ -49,6 +49,7 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 - `a3a62b7`: ESTADO corregido.
 - `c2cbed0`: `CLAUDE.md` con las reglas de trabajo del proyecto.
 - Correcciones de README: rutas de fondos, segunda pantalla en Mac, sección de generación de versiones y nota para Claude.
+- `produccion\` movida a `produccion\windows\` (sin cambios dentro). Respaldo completo, verificado igual al original, en `C:\Users\ing_a\Documents\respaldo-proyectorIglesia-2026-12-20\produccion`. Fuera de git (la carpeta tiene su propio `.gitignore`).
 - Verificado en Windows: typecheck y build. No verificado: build de Windows y de Mac, la app en Mac.
 
 ## Ojo

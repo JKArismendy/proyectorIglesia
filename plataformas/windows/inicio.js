@@ -1,7 +1,7 @@
 // Lanzador de la versión portable para Windows.
 // Guarda los datos (usuario, canciones, servicios...) en una carpeta "datos" junto al .exe,
 // para que la carpeta portable sea autocontenida. Copia de referencia de
-// produccion\resources\app\inicio.js.
+// produccion\windows\resources\app\inicio.js.
 const { app } = require('electron')
 const { mkdirSync } = require('node:fs')
 const { dirname, join } = require('node:path')

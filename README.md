@@ -34,7 +34,7 @@ carpeta de datos de la app. Esa carpeta depende de cómo se ejecute:
 
 - Desarrollo (`npm run dev`) y versión instalada: `%APPDATA%\ProyectorIglesia`
   (en modo desarrollo puede aparecer como `%APPDATA%\proyector-iglesia`).
-- Versión portátil: `produccion\datos\`, junto a `ProyectorIglesia.exe`.
+- Versión portátil: `produccion\windows\datos\`, junto a `ProyectorIglesia.exe`.
 - macOS: `~/Library/Application Support/ProyectorIglesia` (en desarrollo, `proyector-iglesia`).
 
 La contraseña no se almacena en texto plano: se guarda solo un hash `scrypt` con una sal.
@@ -245,7 +245,7 @@ src/                       núcleo compartido (Windows y Mac)
 plataformas/
   windows/                 electron-builder.json, inicio.js (lanzador portable), LEEME.md
   mac/                     electron-builder.json, LEEME.md
-produccion/                versión portable Windows (fuera de git; pendiente moverla a produccion/windows/)
+produccion/windows/        versión portable Windows (fuera de git; contiene datos reales de la iglesia)
 ```
 
 **Comandos**
@@ -276,7 +276,6 @@ Si no es ejecutable, usa `chmod +x plataformas/mac/preparar.sh` una vez.
 
 **Pendiente**
 
-- Decidir si `produccion\` se mueve a `produccion\windows\` (respaldar `datos\` antes).
 - Probar `build:win` y `build:mac`. Las exclusiones de `resources/` en `electron-builder.json` se dedujeron del README y hay que verificarlas.
 - Generar el build de Mac en un Mac propio o con GitHub Actions (requiere push).
 - Firma y notarización con cuenta de Apple Developer.
