@@ -41,6 +41,16 @@ Detalle de uso en `README.md`; avance tarea por tarea en `data/tareas.yml`.
 - Pendiente de decidir: mover `produccion\` a `produccion\windows\` (respaldar `datos\` antes) y cómo generar el build de Mac (en el Mac propio o con GitHub Actions, que requiere push).
 - Pendiente: firma y notarización con cuenta de Apple Developer.
 
+## Registro de cambios (2026-12-20)
+- `0e5fb87`: README y ESTADO documentan la recuperación de usuario y la ruta de datos de cada versión.
+- `cf92843`: separación por plataforma (`plataformas/windows`, `plataformas/mac`), scripts `build:win` y
+  `build:mac`, `electron-builder` como dependencia, `preparar.sh` para Mac y texto de la segunda pantalla
+  según el sistema (`IndicadorPantalla.tsx`).
+- `a3a62b7`: ESTADO corregido.
+- `c2cbed0`: `CLAUDE.md` con las reglas de trabajo del proyecto.
+- Correcciones de README: rutas de fondos, segunda pantalla en Mac, sección de generación de versiones y nota para Claude.
+- Verificado en Windows: typecheck y build. No verificado: build de Windows y de Mac, la app en Mac.
+
 ## Ojo
 - El código y el `README.md` esperan `resources/logo/logo-tabernaculo-bucle.mp4` y `-previa.mp4`,
   pero la carpeta tiene `logo-loop.mp4`. Hoy se ve el logo porque hay uno subido desde la app.

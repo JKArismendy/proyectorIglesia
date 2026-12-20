@@ -4,6 +4,8 @@ Aplicación de proyección en vivo para iglesias. Hoy se usa en Windows; la vers
 
 ## Cómo ejecutarla
 
+Requisitos en el equipo de desarrollo: Node.js LTS (https://nodejs.org).
+
 ```
 npm install
 npx install-electron
@@ -11,7 +13,21 @@ npm run dev
 ```
 
 `npx install-electron` descarga el ejecutable de Electron. Solo hace falta una vez
-después de instalar.
+después de instalar. `npm install` debe hacerse en cada sistema (`sharp` es nativo).
+
+**Generar versiones**
+
+| Comando | Qué genera | Dónde se ejecuta |
+|---|---|---|
+| `npm run build:win` | `dist/windows/…-windows.exe` (portable) | Windows |
+| `npm run build:mac` | `dist/mac/…-mac-<arch>.dmg` | macOS |
+| `./plataformas/mac/preparar.sh build` | Lo mismo que `build:mac`, con revisiones previas | macOS |
+
+**Qué no está en GitHub** y hay que copiar a mano al equipo nuevo: `resources/` (fondos, logo y medios).
+Los datos de la iglesia (`datos/`) solo si se quieren en ese equipo.
+
+**Para Claude:** las reglas de trabajo del proyecto están en `CLAUDE.md`. Revisa también `ESTADO.md`
+para el estado actual, incluido lo que no está verificado.
 
 La primera vez pide crear el usuario administrador. Se guarda en `usuario.json`, en la
 carpeta de datos de la app. Esa carpeta depende de cómo se ejecute:
@@ -87,7 +103,7 @@ el pasaje y elige uno de los fondos del servicio.
 
 El teclado no actúa mientras escribes o hay una ventana abierta.
 
-**Video o imagen** abre el explorador de Windows para mostrar un archivo a pantalla
+**Video o imagen** abre el explorador de archivos del sistema (Windows o Finder en Mac) para mostrar un archivo a pantalla
 completa, entero y sin agregarlo a los fondos. El video suena solo en la pantalla en
 vivo y se reproduce una vez; **Pantalla negra** y **Logo** lo ponen en pausa.
 **Quitar de la pantalla** vuelve al fondo y al texto que había. Con un video aparecen
@@ -160,7 +176,7 @@ instalador.
 Usa las copias de `resources/fondos/optimizados/` (miniatura, 720,
 1080 y 2160). Si agregas o cambias originales del catálogo, genera las copias con
 `npm run fondos` (solo crea las que falten). Los fondos agregados desde la app se
-guardan en `%APPDATA%\ProyectorIglesia\fondos`.
+guardan en la carpeta de datos de la app, dentro de `fondos/` (ver la ruta de cada versión al principio de este documento).
 
 ## Agregar fondos desde la app
 
@@ -203,8 +219,12 @@ EnVivo usa la versión que corresponde a su resolución y el Monitor la copia
 
 ## Segunda pantalla
 
-Windows debe estar en modo **Extender** (`Win` + `P`). Con **Duplicar**,
-Windows informa una sola pantalla y no se puede proyectar.
+La segunda pantalla debe estar en modo **extendido**, no duplicado. Con **Duplicar**,
+el sistema informa una sola pantalla y no se puede proyectar.
+
+- Windows: pulsa `Win` + `P` y elige **Extender**.
+- macOS: en Ajustes del Sistema → Pantallas, desactiva «Duplicar» y deja la pantalla extendida.
+  Esto no se ha probado todavía en un Mac.
 
 El indicador de abajo a la izquierda muestra el estado:
 
