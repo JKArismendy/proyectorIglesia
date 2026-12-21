@@ -5,7 +5,7 @@ cualquier memoria previa de otro equipo.
 
 ## Qué es
 ProyectorIglesia: app de proyección en vivo para iglesias (Electron, React, TypeScript).
-Hoy se usa en Windows. La versión para macOS está preparada, pero sin probar.
+Se usa en Windows. El proyecto es solo para Windows.
 
 ## Cómo trabajamos
 - Todo se hace a través de GitHub: `git pull` antes de empezar, commits con mensaje claro y `git push`.
@@ -31,10 +31,9 @@ Hoy se usa en Windows. La versión para macOS está preparada, pero sin probar.
   No construir las pantallas nuevas ni reorganizar el código para ellas hasta que se detallen.
 
 ## Estructura de plataformas
-- `src/`: núcleo compartido por Windows y Mac. Código que vale para ambos va aquí.
+- `src/`: núcleo de la app.
 - `plataformas/windows/`: empaquetado portable Windows (`electron-builder.json`), lanzador `inicio.js`.
   Solo cosas específicas de Windows.
-- `plataformas/mac/`: empaquetado `.dmg` (`electron-builder.json`) y `preparar.sh`. Solo cosas de macOS.
 - No mezclar: si algo específico de un sistema aparece en `src/`, sepáralo con una comprobación clara
   y documenta el cambio.
 - `produccion/windows/` es la versión portable de Windows en uso y **no está en git**. No modificarla ni borrarla.
@@ -43,9 +42,7 @@ Hoy se usa en Windows. La versión para macOS está preparada, pero sin probar.
 ## Comandos
 - `npm install` (en cada sistema; `sharp` es nativo), `npm run dev`, `npm run typecheck`, `npm run build`.
 - Windows: `npm run build:win` (portable `.exe`).
-- macOS: `npm run build:mac` (`.dmg`), o `./plataformas/mac/preparar.sh build`.
 - Requisito de `resources/`: no está en git. Si falta, pedirla al usuario; no inventarla.
 
 ## Pendiente
-- Probar `build:win` y `build:mac`. Las exclusiones de `resources/` en `electron-builder.json` no están verificadas.
-- Firma y notarización para macOS (requiere cuenta de Apple Developer).
+- Probar `build:win`. Las exclusiones de `resources/` en `plataformas/windows/electron-builder.json` no están verificadas.

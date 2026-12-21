@@ -1,6 +1,6 @@
 # ProyectorIglesia
 
-Aplicación de proyección en vivo para iglesias. Hoy se usa en Windows; la versión para macOS está preparada, pero sin probar (ver «Versión para Mac»).
+Aplicación de proyección en vivo para iglesias, para Windows.
 
 ## Cómo ejecutarla
 
@@ -20,8 +20,6 @@ después de instalar. `npm install` debe hacerse en cada sistema (`sharp` es nat
 | Comando | Qué genera | Dónde se ejecuta |
 |---|---|---|
 | `npm run build:win` | `dist/windows/…-windows.exe` (portable) | Windows |
-| `npm run build:mac` | `dist/mac/…-mac-<arch>.dmg` | macOS |
-| `./plataformas/mac/preparar.sh build` | Lo mismo que `build:mac`, con revisiones previas | macOS |
 
 **Qué no está en GitHub** y hay que copiar a mano al equipo nuevo: `resources/` (fondos, logo y medios).
 Los datos de la iglesia (`datos/`) solo si se quieren en ese equipo.
@@ -35,7 +33,6 @@ carpeta de datos de la app. Esa carpeta depende de cómo se ejecute:
 - Desarrollo (`npm run dev`) y versión instalada: `%APPDATA%\ProyectorIglesia`
   (en modo desarrollo puede aparecer como `%APPDATA%\proyector-iglesia`).
 - Versión portátil: `produccion\windows\datos\`, junto a `ProyectorIglesia.exe`.
-- macOS: `~/Library/Application Support/ProyectorIglesia` (en desarrollo, `proyector-iglesia`).
 
 La contraseña no se almacena en texto plano: se guarda solo un hash `scrypt` con una sal.
 No se puede recuperar; si se olvida, borra `usuario.json` de la carpeta correspondiente y
@@ -103,7 +100,7 @@ el pasaje y elige uno de los fondos del servicio.
 
 El teclado no actúa mientras escribes o hay una ventana abierta.
 
-**Video o imagen** abre el explorador de archivos del sistema (Windows o Finder en Mac) para mostrar un archivo a pantalla
+**Video o imagen** abre el explorador de Windows para mostrar un archivo a pantalla
 completa, entero y sin agregarlo a los fondos. El video suena solo en la pantalla en
 vivo y se reproduce una vez; **Pantalla negra** y **Logo** lo ponen en pausa.
 **Quitar de la pantalla** vuelve al fondo y al texto que había. Con un video aparecen
@@ -219,12 +216,8 @@ EnVivo usa la versión que corresponde a su resolución y el Monitor la copia
 
 ## Segunda pantalla
 
-La segunda pantalla debe estar en modo **extendido**, no duplicado. Con **Duplicar**,
-el sistema informa una sola pantalla y no se puede proyectar.
-
-- Windows: pulsa `Win` + `P` y elige **Extender**.
-- macOS: en Ajustes del Sistema → Pantallas, desactiva «Duplicar» y deja la pantalla extendida.
-  Esto no se ha probado todavía en un Mac.
+Windows debe estar en modo **Extender** (`Win` + `P`). Con **Duplicar**,
+Windows informa una sola pantalla y no se puede proyectar.
 
 El indicador de abajo a la izquierda muestra el estado:
 
@@ -233,49 +226,3 @@ El indicador de abajo a la izquierda muestra el estado:
 | Rojo | No hay segunda pantalla |
 | Amarillo | Conectada, sin proyectar |
 | Verde | Proyectando |
-
-## Versión para Mac
-
-Estado: scripts y configuración preparados. Sin probar en un Mac todavía.
-
-**Estructura**
-
-```
-src/                       núcleo compartido (Windows y Mac)
-plataformas/
-  windows/                 electron-builder.json, inicio.js (lanzador portable), LEEME.md
-  mac/                     electron-builder.json, LEEME.md
-produccion/windows/        versión portable Windows (fuera de git; contiene datos reales de la iglesia)
-```
-
-**Comandos**
-
-- Windows: `npm run build:win` genera `dist/windows/ProyectorIglesia-<versión>-windows.exe` (portable).
-- macOS, en un Mac: `npm run build:mac` genera `dist/mac/ProyectorIglesia-<versión>-mac-<arch>.dmg`.
-
-En Mac no existe la versión «portable» de Windows. Su equivalente es el `.dmg`, que se
-arrastra a Aplicaciones.
-
-**Diferencias entre plataformas**
-
-- Datos: `~/Library/Application Support/` (ruta por defecto de Electron). No hay lanzador propio.
-- Segunda pantalla: el texto de ayuda cambia según el sistema (`IndicadorPantalla.tsx`, detecta Mac por el user agent).
-- Firma: sin cuenta de Apple Developer, macOS avisa la primera vez; se abre con clic derecho → Abrir. Firma y notarización pendientes.
-- `sharp` es nativo: `npm install` debe hacerse en cada sistema, no copiar `node_modules`.
-- Un `.dmg` instalado no necesita Node.js. Node hace falta solo para desarrollar y generar el build.
-
-**Cómo empezar en el Mac**
-
-1. Clonar el repositorio y copiar `resources/` (no está en git). Copiar `datos/` solo si se quieren los datos de la iglesia.
-2. Desde la carpeta del proyecto, en Terminal:
-   - Para probar la app: `./plataformas/mac/preparar.sh`
-   - Para generar el `.dmg`: `./plataformas/mac/preparar.sh build`
-
-El script revisa que estén Node.js y `resources/`, instala las dependencias y ejecuta el paso pedido.
-Si no es ejecutable, usa `chmod +x plataformas/mac/preparar.sh` una vez.
-
-**Pendiente**
-
-- Probar `build:win` y `build:mac`. Las exclusiones de `resources/` en `electron-builder.json` se dedujeron del README y hay que verificarlas.
-- Generar el build de Mac en un Mac propio o con GitHub Actions (requiere push).
-- Firma y notarización con cuenta de Apple Developer.

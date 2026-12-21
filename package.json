@@ -9,7 +9,6 @@
     "dev": "electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
     "build:win": "npm run build && electron-builder --config plataformas/windows/electron-builder.json --win",
-    "build:mac": "npm run build && electron-builder --config plataformas/mac/electron-builder.json --mac",
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit",
     "fondos": "node herramientas/generar-fondos.mjs",

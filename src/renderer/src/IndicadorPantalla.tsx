@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { EstadoPantallas } from '../../shared/tipos'
 
-const esMac = navigator.userAgent.includes('Macintosh')
-
 export function IndicadorPantalla() {
   const [estado, setEstado] = useState<EstadoPantallas>({ disponibles: [], proyectandoEn: null })
   const [abierto, setAbierto] = useState(false)
@@ -62,8 +60,8 @@ export function IndicadorPantalla() {
             </ul>
           ) : (
             <p>
-              No se detecta otra pantalla. Conéctala y {esMac ? 'en Ajustes del Sistema → Pantallas, elige' : 'en Windows pulsa'}{' '}
-              {!esMac && (<><kbd>Win</kbd> +{' '}<kbd>P</kbd> y elige </>)}<strong>Extender</strong>. El modo Duplicar no funciona.
+              No se detecta otra pantalla. Conéctala y en Windows pulsa <kbd>Win</kbd> +{' '}
+              <kbd>P</kbd> y elige <strong>Extender</strong>. El modo Duplicar no funciona.
             </p>
           )}
           {error && (
